@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.security import decode_access_token
-from app.modules.auth.models import User
+from app.modules.auth.models import Role, User
 
 bearer = HTTPBearer(auto_error=False)
 
@@ -23,4 +23,10 @@ def get_current_user(
     user = db.get(User, user_id)
     if user is None or not user.is_active:
         raise HTTPException(401, 'ACCOUNT_UNAVAILABLE', headers={'WWW-Authenticate': 'Bearer'})
+    return user
+
+
+def require_admin(user: User = Depends(get_current_user)) -> User:
+    if user.role != Role.ADMIN:
+        raise HTTPException(403, 'ADMIN_REQUIRED')
     return user

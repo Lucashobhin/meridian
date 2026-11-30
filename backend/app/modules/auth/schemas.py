@@ -16,6 +16,10 @@ class AdminCreate(BaseModel):
     password: SecretStr = Field(min_length=12, max_length=128)
 
 
+class UserCreate(AdminCreate):
+    role: Role
+
+
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str = 'bearer'
