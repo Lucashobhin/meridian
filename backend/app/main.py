@@ -1,4 +1,4 @@
-﻿from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.exception_handlers import request_validation_exception_handler
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -36,3 +36,7 @@ async def validation_error(request, exc: RequestValidationError):
             },
         )
     return await request_validation_exception_handler(request, exc)
+
+# Meridian slice 1 routes
+from app.modules.slice1 import register_slice1
+register_slice1(app)
