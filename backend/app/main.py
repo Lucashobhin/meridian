@@ -1,4 +1,7 @@
 ﻿from fastapi import Depends, FastAPI, HTTPException
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
@@ -18,3 +21,18 @@ def health(db: Session = Depends(get_db)):
         raise HTTPException(status_code=503, detail="DATABASE_UNAVAILABLE")
 
     return {"status": "ok", "database": "connected"}
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(request, exc: RequestValidationError):
+    if request.url.path in ("/auth/login", "/auth/users"):
+        return JSONResponse(
+            status_code=422,
+            content={
+                "detail": [
+                    {"loc": error["loc"], "type": error["type"]}
+                    for error in exc.errors()
+                ]
+            },
+        )
+    return await request_validation_exception_handler(request, exc)
