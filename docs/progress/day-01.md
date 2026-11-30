@@ -8,9 +8,9 @@ Establish the technical foundation and implement the core school partnership wor
 
 - [x] Project initialization
 - [x] Requirements analysis
-- [ ] Business rules and permissions
-- [ ] Database design
-- [ ] Architecture design
+- [x] Business rules and permissions
+- [x] Database design
+- [x] Architecture design
 - [ ] Infrastructure setup
 - [ ] Authentication and authorization
 - [ ] School management
@@ -32,12 +32,20 @@ Establish the technical foundation and implement the core school partnership wor
 - Established conceptual business domain model.
 - Identified unresolved business requirements.
 
+### Phase 0.3 - Business Rules & Permissions
+- Defined three core roles (ADMIN, MANAGER, SCHOOL_ADMIN) and permission matrix.
+- Documented lifecycle rules, atomicity, idempotency, and school-level access boundaries in docs/BUSINESS_RULES.md.
+
+### Phase 0.4 & 0.5 - Database & Architecture Design
+- Defined incremental 18-table relational schema and contract snapshot strategy in docs/DATA_MODEL.md.
+- Documented modular monolith architecture and transaction management rules in docs/ARCHITECTURE.md.
+- Recorded core implementation guardrails in docs/ENGINEERING_GUIDELINES.md.
+
 ## Evaluation
 
-- MVP scope defined.
-- Business requirements mapped to proposed features.
-- Acceptance tests identified.
-- Application implementation and testing pending.
+- Phase 0 planning and engineering design completed.
+- MVP scope, business rules, data model, and architecture documented.
+- Ready to begin Phase 1 (Infrastructure & Authentication).
 
 ## Blockers
 
