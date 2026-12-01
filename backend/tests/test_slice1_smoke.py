@@ -30,9 +30,9 @@ def setup(monkeypatch):
         connection.execute('PRAGMA foreign_keys=ON')
     monkeypatch.setattr(database, 'engine', engine)
     cfg = Config(str(Path(__file__).resolve().parents[1] / 'alembic.ini'))
-    command.upgrade(cfg, '0002_schools_catalog')
+    command.upgrade(cfg, 'head')
     command.check(cfg)
-    assert set(inspect(engine).get_table_names()) == {'alembic_version', 'users', 'schools', 'school_memberships', 'services', 'packages', 'package_services', 'audit_logs'}
+    assert set(inspect(engine).get_table_names()) == set(database.Base.metadata.tables) | {'alembic_version'}
     sessions = sessionmaker(bind=engine, autoflush=False)
     with sessions.begin() as db:
         db.add_all([User(full_name=role.value, email=f'{i}@example.com', hashed_password='unused-in-this-test', role=role)

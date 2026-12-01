@@ -40,3 +40,7 @@ async def validation_error(request, exc: RequestValidationError):
 # Meridian slice 1 routes
 from app.modules.slice1 import register_slice1
 register_slice1(app)
+
+# Meridian slice 2 routes
+from app.modules.slice2 import register_slice2
+register_slice2(app)

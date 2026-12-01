@@ -38,7 +38,7 @@ def get_school(db: Session, actor_id: int, school_id: int) -> School:
     return school
 
 
-def create_school(db: Session, actor_id: int, data: SchoolCreate) -> School:
+def create_school(db: Session, actor_id: int, data: SchoolCreate, *, commit: bool = True) -> School:
     values = data.model_dump()
     values['stage'] = data.stage.value
     values['contact_email'] = data.contact_email.lower()
@@ -56,7 +56,8 @@ def create_school(db: Session, actor_id: int, data: SchoolCreate) -> School:
             membership_id = db.execute(insert(SchoolMembership).values(school_id=school_id, user_id=actor_id).returning(SchoolMembership.id)).scalar_one()
             record_audit(db, actor_id=actor_id, school_id=school_id, action='MEMBERSHIP_ASSIGNED', entity_type='school_membership', entity_id=membership_id, details={'user_id': actor_id})
         record_audit(db, actor_id=actor_id, school_id=school_id, action='SCHOOL_CREATED', entity_type='school', entity_id=school_id)
-        db.commit()
+        if commit:
+            db.commit()
     except Exception:
         db.rollback()
         raise
