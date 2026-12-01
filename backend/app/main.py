@@ -44,3 +44,17 @@ register_slice1(app)
 # Meridian slice 2 routes
 from app.modules.slice2 import register_slice2
 register_slice2(app)
+
+# Meridian slice 3: local frontend CORS
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://127.0.0.1:5173", "http://localhost:5173",
+        "http://127.0.0.1:4173", "http://localhost:4173",
+    ],
+    allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "Idempotency-Key"],
+    allow_credentials=False,
+)
