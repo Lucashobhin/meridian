@@ -16,6 +16,8 @@ from app.modules.compliance import models as compliance_models
 from app.modules.engagement import models as engagement_models
 from app.core import idempotency
 
+from app.modules.service_requests import models as service_request_models
+
 target_metadata = Base.metadata
 
 

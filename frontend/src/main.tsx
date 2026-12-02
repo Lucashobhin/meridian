@@ -12,6 +12,7 @@ import { Agreements } from './pages/Agreements';
 import { Compliance } from './pages/Compliance';
 import { ParentCases, PTA } from './pages/Engagement';
 import { Catalog } from './pages/Catalog';
+import { ServiceRequests } from './pages/ServiceRequests';
 import './styles.css';
 
 function Login({ onLogin, sessionMessage }: {
@@ -166,6 +167,7 @@ function App() {
         documents: user.role === 'SCHOOL_ADMIN' ? <Documents ctx={ctx} /> : null,
         'parent-cases': <ParentCases ctx={ctx} />,
         pta: <PTA ctx={ctx} />,
+        'service-requests': <ServiceRequests ctx={ctx} />,
     };
 
     return (

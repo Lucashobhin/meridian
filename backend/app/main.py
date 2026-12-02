@@ -58,3 +58,7 @@ app.add_middleware(
     allow_headers=["Authorization", "Content-Type", "Idempotency-Key"],
     allow_credentials=False,
 )
+
+# Meridian slice 4 routes
+from app.modules.slice4 import register_slice4
+register_slice4(app)

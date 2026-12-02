@@ -26,6 +26,7 @@ const navigation: Record<Role, NavigationGroup[]> = {
             { id: 'compliance', name: 'Compliance & evidence' },
             { id: 'parent-cases', name: 'Parent intervention' },
             { id: 'pta', name: 'PTA tracker' },
+            { id: 'service-requests', name: 'Service requests' },
         ] },
     ],
     MANAGER: [
@@ -35,6 +36,7 @@ const navigation: Record<Role, NavigationGroup[]> = {
             { id: 'compliance', name: 'Compliance & evidence' },
             { id: 'parent-cases', name: 'Parent cases' },
             { id: 'pta', name: 'PTA follow-ups' },
+            { id: 'service-requests', name: 'Service requests' },
         ] },
         { title: 'Reference & planning', items: [
             { id: 'agreements', name: 'Agreements' },
@@ -50,6 +52,7 @@ const navigation: Record<Role, NavigationGroup[]> = {
             { id: 'agreements', name: 'My agreement' },
             { id: 'parent-cases', name: 'Parent support' },
             { id: 'pta', name: 'PTA' },
+            { id: 'service-requests', name: 'Service requests' },
         ] },
     ],
 };

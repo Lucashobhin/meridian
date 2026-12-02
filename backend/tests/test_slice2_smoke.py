@@ -34,7 +34,7 @@ def workspace(monkeypatch):
         connection.execute('PRAGMA foreign_keys=ON')
     monkeypatch.setattr(database, 'engine', engine)
     cfg = Config(str(Path(__file__).resolve().parents[1] / 'alembic.ini'))
-    command.upgrade(cfg, '0003_operations')
+    command.upgrade(cfg, 'head')
     command.check(cfg)
     assert set(inspect(engine).get_table_names()) == set(database.Base.metadata.tables) | {'alembic_version'}
     sessions = sessionmaker(bind=engine, autoflush=False)
