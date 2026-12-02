@@ -7,6 +7,7 @@ from app.modules.audit.service import record_audit
 from app.modules.auth.models import Role, User
 from app.modules.schools.models import School, SchoolMembership, SchoolStatus
 from app.modules.schools.schemas import SchoolCreate
+from app.modules.discovery.models import Discovery
 
 PROVIDER_ROLES = (Role.ADMIN, Role.MANAGER)
 ALL_ROLES = (*PROVIDER_ROLES, Role.SCHOOL_ADMIN)
@@ -67,9 +68,11 @@ def create_school(db: Session, actor_id: int, data: SchoolCreate, *, commit: boo
 def qualify_school(db: Session, actor_id: int, school_id: int) -> School:
     try:
         lock_users(db, actor_id)
+        db.execute(select(School.id).where(School.id == school_id).with_for_update()).all()
         result = db.execute(update(School).where(
             School.id == school_id, School.status == SchoolStatus.PROSPECT,
             school_access(actor_id, PROVIDER_ROLES),
+            ~select(Discovery.id).where(Discovery.school_id == school_id).exists(),
         ).values(status=SchoolStatus.QUALIFIED, updated_at=func.now()).returning(School.id)).scalar_one_or_none()
         if result is None:
             db.rollback()
@@ -77,6 +80,8 @@ def qualify_school(db: Session, actor_id: int, school_id: int) -> School:
             school = get_school(db, actor_id, school_id)
             if school.status != SchoolStatus.PROSPECT:
                 raise DomainError(f'SCHOOL_ALREADY_{school.status.value}', 409)
+            if db.scalar(select(Discovery.id).where(Discovery.school_id == school_id)) is not None:
+                raise DomainError('DISCOVERY_DECISION_REQUIRED', 409)
             raise DomainError('SCHOOL_QUALIFICATION_STATE_CHANGED', 409)
         record_audit(db, actor_id=actor_id, school_id=school_id, action='SCHOOL_QUALIFIED', entity_type='school', entity_id=school_id, details={'from': 'PROSPECT', 'to': 'QUALIFIED'})
         db.commit()

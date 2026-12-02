@@ -1,4 +1,5 @@
 import { displayName } from '../components/display';
+import { SchoolDiscovery } from '../components/SchoolDiscovery';
 import { useState } from 'react';
 import type { School, Agreement, Milestone, Assignee, Member } from '../types';
 import { type Context, useData, Load, Heading, Panel, Empty, Status, Field, Area, Select, opts, fields, str, num, provider, dateLabel, roleName, useModal, optional, param, useReveal } from '../ui';
@@ -135,10 +136,11 @@ export function Schools({ ctx, go }: {
                                 </div>
                             </div>
                             <div className="actions">
-                                {provider(ctx.user) && school.status === 'PROSPECT' && <button onClick={() => modal.open({ title: 'Qualify school', description: 'Confirm that discovery is complete and the school is ready for an agreement.', submit: 'Qualify', run: () => ctx.api.write(`/schools/${school.id}/qualify`), success: 'School qualified.' })}>Qualify school</button>}
+                                
                                 <button className="secondary" onClick={() => go(`agreements?school=${school.id}`)}>View agreements</button>
                             </div>
                         </Panel>
+                        {provider(ctx.user) && <SchoolDiscovery ctx={ctx} school={school} go={go} key={school.id} />}
                         {ctx.user.role === 'ADMIN' && <Memberships ctx={ctx} school={school} />}
                         <Panel title="Onboarding milestones">
                             {!forSchool(school.id).length ? <Empty>Milestones appear when an agreement is approved.</Empty> : forSchool(school.id).map(m => <div className="record" key={m.id}>

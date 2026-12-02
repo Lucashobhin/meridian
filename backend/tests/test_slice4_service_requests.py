@@ -122,7 +122,7 @@ def test_additive_migration_preserves_existing_rows(workspace):
         with database.engine.connect() as conn:
             return {name: conn.exec_driver_sql(f'SELECT * FROM "{name}" ORDER BY id').fetchall()
                     for name in inspect(conn).get_table_names()
-                    if name not in ('alembic_version', 'service_requests', 'package_offerings')}
+                    if name not in ('alembic_version', 'service_requests', 'package_offerings', 'school_discoveries')}
     before = snapshot()
     command.downgrade(cfg, '0003_operations')
     assert 'service_requests' not in inspect(database.engine).get_table_names()
