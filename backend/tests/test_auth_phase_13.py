@@ -118,7 +118,7 @@ def test_login_and_me(setup):
     assert response.status_code == 200 and response.json()['token_type'] == 'bearer'
     token = response.json()['access_token']
     claims = jwt.decode(token, settings.jwt_secret, algorithms=['HS256'])
-    assert claims['exp'] - claims['iat'] == 1800 and claims['sub'] == str(user.id)
+    assert claims['exp'] - claims['iat'] == 28800 and claims['sub'] == str(user.id)
     response = me(client, token)
     assert response.status_code == 200
     assert response.json() == dict(id=user.id, full_name='Test Admin', email=EMAIL, role='ADMIN', is_active=True)

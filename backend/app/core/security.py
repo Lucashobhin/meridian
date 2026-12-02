@@ -23,7 +23,7 @@ def verify_password(password: str, hashed_password: str) -> bool:
 def create_access_token(user_id: int) -> str:
     now = datetime.now(timezone.utc)
     return jwt.encode(
-        {'sub': str(user_id), 'iat': now, 'exp': now + timedelta(minutes=30)},
+        {'sub': str(user_id), 'iat': now, 'exp': now + timedelta(hours=8)},
         settings.jwt_secret,
         algorithm='HS256',
     )
