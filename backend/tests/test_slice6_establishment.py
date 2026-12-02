@@ -97,7 +97,7 @@ def test_launch_migration_preserves_rows(workspace):
     cfg=Config(str(Path(__file__).resolve().parents[1]/'alembic.ini'))
     def snapshot():
         with database.engine.connect() as conn:
-            return {n:conn.exec_driver_sql(f'SELECT * FROM "{n}" ORDER BY id').fetchall() for n in inspect(conn).get_table_names() if n not in ('alembic_version','launch_milestones','launch_dependencies')}
+            return {n:conn.exec_driver_sql(f'SELECT * FROM "{n}" ORDER BY id').fetchall() for n in inspect(conn).get_table_names() if n not in ('alembic_version','launch_milestones','launch_dependencies','school_invitations')}
     before=snapshot(); command.downgrade(cfg,'0006_school_discovery')
     assert 'launch_milestones' not in inspect(database.engine).get_table_names()
     assert snapshot()==before

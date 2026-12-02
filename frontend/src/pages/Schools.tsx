@@ -1,4 +1,5 @@
 import { displayName } from '../components/display';
+import { SchoolInvitations } from '../components/SchoolInvitations';
 import { EstablishmentRoadmap } from '../components/EstablishmentRoadmap';
 import { SchoolDiscovery } from '../components/SchoolDiscovery';
 import { useState } from 'react';
@@ -142,6 +143,7 @@ export function Schools({ ctx, go }: {
                             </div>
                         </Panel>
                         {provider(ctx.user) && <SchoolDiscovery ctx={ctx} school={school} go={go} key={school.id} />}
+                        <SchoolInvitations ctx={ctx} school={school} key={school.id} />
                         {ctx.user.role === 'ADMIN' && <Memberships ctx={ctx} school={school} />}
                         {school.stage === 'ESTABLISHMENT' && <EstablishmentRoadmap ctx={ctx} school={school} go={go} key={school.id} />}
                         <Panel title="Onboarding milestones">

@@ -24,6 +24,8 @@ from app.modules.discovery import models as discovery_models
 
 from app.modules.establishment import models as establishment_models
 
+from app.modules.invitations import models as invitation_models
+
 target_metadata = Base.metadata
 
 

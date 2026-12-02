@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useRef, type FormEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Api, login } from './api';
+import { AcceptInvitation } from './components/AcceptInvitation';
 import type { User } from './types';
 import { type Context, errorText } from './ui';
 import { Brand, WorkspaceLayout, allowedPage } from './layouts/WorkspaceLayout';
@@ -187,4 +188,4 @@ function App() {
     );
 }
 
-createRoot(document.getElementById('root')!).render(<App />);
+createRoot(document.getElementById('root')!).render(location.hash.startsWith('#accept-invitation') ? <AcceptInvitation /> : <App />);
