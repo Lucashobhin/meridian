@@ -54,7 +54,7 @@ app.add_middleware(
         "http://127.0.0.1:5173", "http://localhost:5173",
         "http://127.0.0.1:4173", "http://localhost:4173",
     ],
-    allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
+    allow_methods=["GET", "POST", "PATCH", "PUT", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type", "Idempotency-Key"],
     allow_credentials=False,
 )
@@ -62,3 +62,7 @@ app.add_middleware(
 # Meridian slice 4 routes
 from app.modules.slice4 import register_slice4
 register_slice4(app)
+
+# Meridian slice 4.1 routes
+from app.modules.slice41 import register_slice41
+register_slice41(app)

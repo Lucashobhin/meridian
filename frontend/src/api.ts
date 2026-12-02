@@ -31,7 +31,7 @@ function message(detail: unknown, status: number): string {
   return `Request failed (HTTP ${status}).`;
 }
 export type RequestOptions = {
-  method?: "GET" | "POST" | "PATCH";
+  method?: "GET" | "POST" | "PATCH" | "PUT";
   body?: unknown;
   key?: string;
   signal?: AbortSignal;
@@ -70,7 +70,7 @@ export class Api {
   async write<T>(
     path: string,
     body?: unknown,
-    method: "POST" | "PATCH" = "POST",
+    method: "POST" | "PATCH" | "PUT" = "POST",
     key?: string,
   ): Promise<T> {
     return (await this.request(path, { body, method, key })).json();

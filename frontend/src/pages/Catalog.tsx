@@ -1,4 +1,5 @@
 import { displayName } from '../components/display';
+import { OfferingActions } from '../components/PackageOffering';
 import type { Service, Package } from '../types';
 import { type Context, useData, Load, Heading, Panel, Empty, Status, Field, Area, fields, str, money, useModal } from '../ui';
 export function Catalog({ ctx }: {
@@ -52,6 +53,7 @@ export function Catalog({ ctx }: {
                             <p>{p.support_limits}</p>
                             <small>Exclusions</small>
                             <p>{p.exclusions}</p>
+                            <OfferingActions ctx={ctx} packageId={p.id} />
                         </article>)}
                     </div>
                     {!packages.length && <Empty>No packages configured.</Empty>}

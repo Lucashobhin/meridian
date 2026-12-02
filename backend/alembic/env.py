@@ -18,6 +18,8 @@ from app.core import idempotency
 
 from app.modules.service_requests import models as service_request_models
 
+from app.modules.package_offerings import models as package_offering_models
+
 target_metadata = Base.metadata
 
 
