@@ -1,4 +1,5 @@
 import { displayName } from '../components/display';
+import { EstablishmentRoadmap } from '../components/EstablishmentRoadmap';
 import { SchoolDiscovery } from '../components/SchoolDiscovery';
 import { useState } from 'react';
 import type { School, Agreement, Milestone, Assignee, Member } from '../types';
@@ -142,6 +143,7 @@ export function Schools({ ctx, go }: {
                         </Panel>
                         {provider(ctx.user) && <SchoolDiscovery ctx={ctx} school={school} go={go} key={school.id} />}
                         {ctx.user.role === 'ADMIN' && <Memberships ctx={ctx} school={school} />}
+                        {school.stage === 'ESTABLISHMENT' && <EstablishmentRoadmap ctx={ctx} school={school} go={go} key={school.id} />}
                         <Panel title="Onboarding milestones">
                             {!forSchool(school.id).length ? <Empty>Milestones appear when an agreement is approved.</Empty> : forSchool(school.id).map(m => <div className="record" key={m.id}>
                                 <div className="grow">

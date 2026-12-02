@@ -70,3 +70,7 @@ register_slice41(app)
 # Meridian slice 5 routes
 from app.modules.slice5 import register_slice5
 register_slice5(app)
+
+# Meridian slice 6 routes
+from app.modules.slice6 import register_slice6
+register_slice6(app)

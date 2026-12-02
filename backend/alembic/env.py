@@ -22,6 +22,8 @@ from app.modules.package_offerings import models as package_offering_models
 
 from app.modules.discovery import models as discovery_models
 
+from app.modules.establishment import models as establishment_models
+
 target_metadata = Base.metadata
 
 

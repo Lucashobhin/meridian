@@ -1,4 +1,5 @@
 import { displayName } from '../components/display';
+import { EstablishmentRoadmap } from '../components/EstablishmentRoadmap';
 import type { School, Agreement, Milestone } from '../types';
 import { type Context, useData, Load, Heading, Panel, Empty, Status, dateLabel } from '../ui';
 import type { Navigate } from './shared';
@@ -35,6 +36,7 @@ export function SchoolDetails({ ctx, go }: { ctx: Context; go: Navigate }) {
                             </div>
                             <button className="secondary" onClick={() => go(`agreements?school=${school.id}${approved ? `&agreement=${approved.id}` : ''}`)}>View my agreement</button>
                         </Panel>
+                        {school.stage === 'ESTABLISHMENT' && <EstablishmentRoadmap ctx={ctx} school={school} go={go} key={school.id} />}
                         <Panel title="Onboarding milestones">
                             {required.length > 0 && (
                                 <>
