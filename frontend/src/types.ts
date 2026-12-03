@@ -79,6 +79,7 @@ export interface Milestone {
   is_required: boolean;
   status: "PENDING" | "COMPLETED";
   completion_note: string | null;
+  evidence_task_id?: number | null;
 }
 export type TaskStatus =
   "PENDING" | "IN_PROGRESS" | "UNDER_REVIEW" | "COMPLETED";

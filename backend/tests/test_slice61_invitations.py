@@ -120,7 +120,7 @@ def test_invitation_migration_preserves_existing_records(workspace):
     cfg=Config(str(Path(__file__).resolve().parents[1]/'alembic.ini'))
     def snapshot():
         with database.engine.connect() as conn:
-            return {n:conn.exec_driver_sql(f'SELECT * FROM "{n}" ORDER BY id').fetchall() for n in inspect(conn).get_table_names() if n not in ('alembic_version','school_invitations')}
+            return {n:conn.exec_driver_sql(f'SELECT * FROM "{n}" ORDER BY id').fetchall() for n in inspect(conn).get_table_names() if n not in ('alembic_version','school_invitations','onboarding_evidence_links')}
     before=snapshot()
     command.downgrade(cfg,'0007_establishment')
     assert 'school_invitations' not in inspect(database.engine).get_table_names()

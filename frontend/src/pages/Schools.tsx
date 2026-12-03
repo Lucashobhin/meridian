@@ -1,4 +1,5 @@
 import { displayName } from '../components/display';
+import { OnboardingCompletion } from '../components/OnboardingCompletion';
 import { SchoolInvitations } from '../components/SchoolInvitations';
 import { EstablishmentRoadmap } from '../components/EstablishmentRoadmap';
 import { SchoolDiscovery } from '../components/SchoolDiscovery';
@@ -153,9 +154,11 @@ export function Schools({ ctx, go }: {
                                     <small>{m.description}</small>
                                     <small>Due {dateLabel(m.due_date)} · {m.is_required ? 'Required' : 'Optional'}</small>
                                     {m.completion_note && <small>Completion: {m.completion_note}</small>}
+                                    {m.code === 'V2_OP_PORTAL' && <small>Active assigned School Admin required</small>}
+                                    {m.code === 'V2_OP_BASELINE' && <small>{m.evidence_task_id ? `Linked approved evidence request #${m.evidence_task_id}` : 'Approved baseline evidence required'}</small>}
                                 </div>
                                 <Status value={m.status} />
-                                {provider(ctx.user) && m.status === 'PENDING' && <button className="secondary" onClick={() => modal.open({ title: 'Complete milestone', description: m.title, content: <Area name="completion_note" title="Completion note" />, run: f => ctx.api.write(`/milestones/${m.id}/complete`, { completion_note: str(f, 'completion_note') }), success: 'Milestone completed. Partnership readiness updated.' })}>Complete</button>}
+                                {provider(ctx.user) && m.status === 'PENDING' && (m.code.startsWith('V2_') ? <OnboardingCompletion ctx={ctx} milestone={m} schoolId={school.id} /> : <button className="secondary" onClick={() => modal.open({ title: 'Complete milestone', description: m.title, content: <Area name="completion_note" title="Completion note" />, run: f => ctx.api.write(`/milestones/${m.id}/complete`, { completion_note: str(f, 'completion_note') }), success: 'Milestone completed. Partnership readiness updated.' })}>Complete</button>)}
                             </div>)}
                         </Panel>
                     </>}

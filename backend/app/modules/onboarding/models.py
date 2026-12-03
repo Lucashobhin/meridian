@@ -24,3 +24,11 @@ class Milestone(Base):
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     completed_by: Mapped[int | None] = mapped_column(ForeignKey('users.id'))
     completion_note: Mapped[str | None] = mapped_column(Text)
+
+
+class OnboardingEvidenceLink(Base):
+    __tablename__ = 'onboarding_evidence_links'
+    __table_args__ = (UniqueConstraint('milestone_id', name='uq_onboarding_evidence_milestone'),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    milestone_id: Mapped[int] = mapped_column(ForeignKey('milestones.id'))
+    task_id: Mapped[int] = mapped_column(ForeignKey('compliance_tasks.id'))

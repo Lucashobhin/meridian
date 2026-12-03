@@ -87,7 +87,7 @@ def test_offering_migration_preserves_rows(workspace):
     cfg=Config(str(Path(__file__).resolve().parents[1]/'alembic.ini'))
     def snapshot():
         with database.engine.connect() as conn:
-            return {n: conn.exec_driver_sql(f'SELECT * FROM "{n}" ORDER BY id').fetchall() for n in inspect(conn).get_table_names() if n not in ('alembic_version','package_offerings','school_discoveries','launch_milestones','launch_dependencies','school_invitations')}
+            return {n: conn.exec_driver_sql(f'SELECT * FROM "{n}" ORDER BY id').fetchall() for n in inspect(conn).get_table_names() if n not in ('alembic_version','package_offerings','school_discoveries','launch_milestones','launch_dependencies','school_invitations','onboarding_evidence_links')}
     before=snapshot()
     command.downgrade(cfg,'0004_service_requests')
     assert 'package_offerings' not in inspect(database.engine).get_table_names()

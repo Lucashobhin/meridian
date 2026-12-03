@@ -122,11 +122,6 @@ def seed(password, sessions=SessionLocal):
                 continue
             if db.get(Agreement, aid, populate_existing=True).status == AgreementStatus.DRAFT:
                 execute(db, admin, (Role.ADMIN,), f'POST /agreements/{aid}/approve', f'demo-approve-{aid}', {}, lambda: agreements.approve_agreement(db, admin, aid), lambda a: a.school_id)
-            milestones = onboarding.list_milestones(db, admin, agreement_id=aid)
-            desired = milestones if intended == 'ACTIVE' else milestones[:2]
-            for m in desired:
-                if m.status == MilestoneStatus.PENDING:
-                    onboarding.complete(db, admin, m.id, MilestoneComplete(completion_note='Synthetic demo: milestone review completed.'))
             agreement = agreements.get_agreement(db, admin, aid)
             service = next(s for s in agreement.services if s.category == 'Compliance')
             # Clamp dates to the approved term. Relative dates make the demo useful today.
@@ -147,6 +142,28 @@ def seed(password, sessions=SessionLocal):
                     evidence = compliance.submit_evidence(db, owner, task.id, note)
                     if state == 'completed':
                         compliance.review_evidence(db, admin, evidence.id, EvidenceReview(status='APPROVED'))
+            # Complete synthetic checklist only after the seed evidence exists.
+            milestones = onboarding.list_milestones(db, admin, agreement_id=aid)
+            desired = milestones if intended == 'ACTIVE' else milestones[:2]
+            for m in desired:
+                if m.status != MilestoneStatus.PENDING:
+                    continue
+                kwargs = {'completion_note': 'Synthetic demo: milestone review completed.'}
+                if m.code == 'V2_OP_PORTAL':
+                    assigned = db.scalar(select(User.id).join(SchoolMembership, SchoolMembership.user_id == User.id).where(
+                        SchoolMembership.school_id == sid, User.role == Role.SCHOOL_ADMIN, User.is_active.is_(True)).limit(1))
+                    if assigned is None:
+                        email = f'meridian.demo.school{index}@example.com'
+                        account = db.scalar(select(User).where(User.email == email))
+                        if account is None:
+                            account = auth.create_user(db, admin, UserCreate(full_name=f'Synthetic {name} representative', email=email, password=password, role=Role.SCHOOL_ADMIN))
+                        if account.role != Role.SCHOOL_ADMIN or not account.is_active:
+                            raise RuntimeError(f'Demo school account unavailable: {email}')
+                        schools.assign_member(db, admin, sid, account.id)
+                if m.code == 'V2_OP_BASELINE':
+                    kwargs['evidence_task_id'] = db.scalar(select(ComplianceTask.id).where(
+                        ComplianceTask.agreement_service_id == service.id, ComplianceTask.title == 'Baseline document review'))
+                onboarding.complete(db, admin, m.id, MilestoneComplete(**kwargs))
             if index == 0:
                 case_specs = [('Communication follow-up', 'MEDIUM', 'open'), ('Transport information concern', 'HIGH', 'escalated'), ('Meeting feedback follow-up', 'LOW', 'closed')]
                 for title, priority, state in case_specs:
